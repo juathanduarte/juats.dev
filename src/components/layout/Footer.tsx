@@ -33,7 +33,7 @@ const Footer = () => {
             ))}
           </div>
           <p className="text-[10px] text-neutral-400 dark:text-neutral-505 font-mono">
-            © {currentYear} // {t("footer.copyright")}
+            © {currentYear} {"//"} {t("footer.copyright")}
           </p>
         </div>
       </div>

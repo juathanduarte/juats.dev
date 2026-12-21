@@ -1,6 +1,6 @@
+import { Cpu } from "lucide-react";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
-import { Cpu } from "lucide-react";
 import { FaWindows } from "react-icons/fa";
 import {
   SiAntdesign,
@@ -11,8 +11,8 @@ import {
   SiDocker,
   SiExpo,
   SiExpress,
-  SiFlask,
   SiFirebase,
+  SiFlask,
   SiGit,
   SiGithub,
   SiHtml5,
@@ -277,7 +277,6 @@ const Technologies = () => {
     >
       <div className="section-container relative z-10">
         <div className="flex flex-col gap-12">
-          
           <div className="flex items-center gap-2">
             <Cpu className="w-5 h-5 text-zinc-500" />
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 font-sans">
@@ -303,9 +302,7 @@ const Technologies = () => {
                         key={`${sectionId}-${category.title}-${tech.name}`}
                         className="group flex items-center gap-2 px-3 py-1.5 border border-zinc-200 dark:border-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-200 bg-white dark:bg-zinc-950/20 backdrop-blur-sm"
                       >
-                        <IconComponent
-                          className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-550 transition-colors duration-200"
-                        />
+                        <IconComponent className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-550 transition-colors duration-200" />
                         <span className="text-xs font-mono tracking-tight">
                           {tech.name}
                         </span>

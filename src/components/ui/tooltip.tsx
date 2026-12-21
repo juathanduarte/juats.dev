@@ -40,6 +40,7 @@ const Tooltip = ({
   };
 
   return (
+    // biome-ignore lint/a11y/noStaticElementInteractions: hover-only wrapper; the wrapped element handles focus and clicks
     <div
       className={`relative inline-block ${className}`}
       onMouseEnter={handleMouseEnter}

@@ -103,7 +103,14 @@ const Header = () => {
           </div>
 
           <nav className="hidden md:flex gap-6 absolute left-1/2 transform -translate-x-1/2">
-            {["home", "about", "technologies", "projects", "volunteer", "contact"].map((section) => (
+            {[
+              "home",
+              "about",
+              "technologies",
+              "projects",
+              "volunteer",
+              "contact",
+            ].map((section) => (
               <Link
                 key={section}
                 to={section}
@@ -169,7 +176,14 @@ const Header = () => {
             aria-hidden={!isMenuOpen}
           >
             <div className="px-3 py-4 flex flex-col gap-1">
-              {["home", "about", "technologies", "projects", "volunteer", "contact"].map((section) => (
+              {[
+                "home",
+                "about",
+                "technologies",
+                "projects",
+                "volunteer",
+                "contact",
+              ].map((section) => (
                 <Link
                   key={section}
                   to={section}

@@ -1,7 +1,7 @@
+import { motion } from "framer-motion";
+import { ArrowUpRight, Terminal } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { motion } from "framer-motion";
-import { Terminal, ArrowUpRight } from "lucide-react";
 
 interface IVolunteerItem {
   key: string;
@@ -30,7 +30,6 @@ const Volunteer = () => {
     >
       <div className="section-container relative z-10">
         <div className="flex flex-col gap-12">
-          
           <div className="flex items-center gap-2">
             <Terminal className="w-5 h-5 text-zinc-500" />
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 font-sans">
@@ -39,7 +38,6 @@ const Volunteer = () => {
           </div>
 
           <div className="relative border border-zinc-200 dark:border-zinc-900 bg-white dark:bg-zinc-950/20 backdrop-blur-sm">
-            
             <div className="hidden md:grid grid-cols-[220px_1fr] gap-8 px-6 py-4 border-b border-zinc-200 dark:border-zinc-900 bg-zinc-100/50 dark:bg-zinc-900/30 text-xs font-mono uppercase tracking-wider text-zinc-500 select-none">
               <div>{t("common.organizationOrRole")}</div>
               <div>{t("common.detailsAndImpact")}</div>
@@ -52,13 +50,12 @@ const Volunteer = () => {
                 const description = t(`volunteer.${item.key}.description`);
 
                 return (
+                  // biome-ignore lint/a11y/noStaticElementInteractions: hover only drives a decorative highlight; keyboard users get focus-within styling
                   <div
                     key={item.key}
                     className="relative grid grid-cols-1 md:grid-cols-[220px_1fr] gap-2 md:gap-8 px-6 py-6 transition-colors duration-200 focus-within:bg-zinc-100/50 dark:focus-within:bg-zinc-900/40 outline-none"
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onMouseLeave={() => setHoveredIdx(null)}
-                    tabIndex={0}
-                    aria-label={`${title} at ${company}`}
                   >
                     {hoveredIdx === idx && (
                       <motion.div
@@ -97,9 +94,7 @@ const Volunteer = () => {
                 );
               })}
             </div>
-
           </div>
-
         </div>
       </div>
     </section>

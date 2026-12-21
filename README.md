@@ -108,6 +108,10 @@ pnpm lint
 pnpm format
 pnpm check
 
+# Verificações do CI (rodam em toda PR e push na main)
+pnpm lint:ci
+pnpm typecheck
+
 # Gerar sitemap
 pnpm generate-sitemap
 ```

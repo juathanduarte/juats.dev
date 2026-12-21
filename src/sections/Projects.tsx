@@ -1,5 +1,4 @@
-import { useRef, useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { PROJECTS } from "@constants/index";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -7,7 +6,8 @@ import {
   FolderOpen,
   ImageOff,
 } from "lucide-react";
-import { PROJECTS } from "@constants/index";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import amigoDePeloImg from "../assets/projects/amigo-de-pelo.png";
 import appMeupassImg from "../assets/projects/app-meupass.jpg";
 import blablacampusImg from "../assets/projects/blablacampus.jpeg";
@@ -37,7 +37,7 @@ const MAX_SCROLL_VELOCITY = 2.2;
 
 const Projects = () => {
   const { t } = useTranslation();
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const scrollContainerRef = useRef<HTMLElement>(null);
   const momentumRafRef = useRef(0);
   const dragRef = useRef({
     isActive: false,
@@ -69,8 +69,10 @@ const Projects = () => {
     momentumRafRef.current = 0;
   };
 
-  const snapToNearestCard = (container: HTMLDivElement) => {
-    const cards = container.querySelectorAll<HTMLElement>("[data-project-card]");
+  const snapToNearestCard = (container: HTMLElement) => {
+    const cards = container.querySelectorAll<HTMLElement>(
+      "[data-project-card]"
+    );
     if (!cards.length) return;
 
     const { scrollLeft } = container;
@@ -88,7 +90,10 @@ const Projects = () => {
     container.scrollTo({ left: nearestOffset, behavior: "smooth" });
   };
 
-  const runMomentumScroll = (container: HTMLDivElement, initialVelocity: number) => {
+  const runMomentumScroll = (
+    container: HTMLElement,
+    initialVelocity: number
+  ) => {
     cancelMomentum();
 
     let velocity = Math.max(
@@ -112,7 +117,7 @@ const Projects = () => {
         velocity = 0;
       }
 
-      velocity *= Math.pow(MOMENTUM_FRICTION, deltaTime / 16);
+      velocity *= MOMENTUM_FRICTION ** (deltaTime / 16);
 
       if (Math.abs(velocity) < MOMENTUM_MIN_VELOCITY) {
         momentumRafRef.current = 0;
@@ -127,6 +132,7 @@ const Projects = () => {
     momentumRafRef.current = requestAnimationFrame(tick);
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: listeners are attached once on mount and read refs only
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
@@ -154,7 +160,7 @@ const Projects = () => {
     });
   };
 
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerDown = (event: React.PointerEvent<HTMLElement>) => {
     if (event.button !== 0 || event.pointerType !== "mouse") return;
 
     const container = scrollContainerRef.current;
@@ -177,7 +183,7 @@ const Projects = () => {
     container.setPointerCapture(event.pointerId);
   };
 
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
     const drag = dragRef.current;
     if (!drag.isActive || event.pointerId !== drag.pointerId) return;
 
@@ -205,7 +211,7 @@ const Projects = () => {
     }
   };
 
-  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerUp = (event: React.PointerEvent<HTMLElement>) => {
     const drag = dragRef.current;
     if (!drag.isActive || event.pointerId !== drag.pointerId) return;
 
@@ -229,7 +235,7 @@ const Projects = () => {
     }
   };
 
-  const handleClickCapture = (event: React.MouseEvent<HTMLDivElement>) => {
+  const handleClickCapture = (event: React.MouseEvent<HTMLElement>) => {
     if (!dragRef.current.didDrag) return;
 
     event.preventDefault();
@@ -244,7 +250,6 @@ const Projects = () => {
     >
       <div className="section-container relative z-10">
         <div className="flex flex-col gap-12">
-          
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <FolderOpen className="w-5 h-5 text-zinc-500" />
@@ -275,9 +280,8 @@ const Projects = () => {
             </div>
           </div>
 
-          <div
+          <section
             ref={scrollContainerRef}
-            role="region"
             aria-label={t("projects.title")}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
@@ -315,7 +319,7 @@ const Projects = () => {
                       />
                     </div>
                   )}
-                  
+
                   <div className="absolute top-3 left-3 right-3 flex justify-between items-start gap-2 select-none">
                     <span className="px-2 py-0.5 text-[9px] font-bold font-mono uppercase bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 tracking-wider">
                       {t(`projects.type.${project.projectType}`)}
@@ -383,8 +387,7 @@ const Projects = () => {
                 </div>
               </div>
             ))}
-          </div>
-
+          </section>
         </div>
       </div>
     </section>

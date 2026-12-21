@@ -1,3 +1,5 @@
+import { ArrowUpRight, Terminal } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import camaraCangucuLogo from "@/assets/images/camara_cangucu.png";
 import cangucuLogo from "@/assets/images/cangucu.png";
 import dhauzLogo from "@/assets/images/dhauz_logo.jpeg";
@@ -6,8 +8,6 @@ import meupassLogo from "@/assets/images/meupass_logo.jpeg";
 import murabeiLogo from "@/assets/images/murabei_logo.jpeg";
 import quantumRiseLogo from "@/assets/images/quantumrise_logo.png";
 import smartnxLogo from "@/assets/images/smartnx_logo.webp";
-import { ArrowUpRight, Terminal } from "lucide-react";
-import { useTranslation } from "react-i18next";
 
 interface IExperienceItem {
   key: string;
