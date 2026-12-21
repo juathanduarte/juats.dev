@@ -36,13 +36,14 @@
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "cv": "Resume"
-    }
+    },
+    "paletteHint": "to navigate the site"
   },
   "about": {
     "title": "About Me",
     "subtitle": "Computer Scientist graduated from the Federal University of Pelotas, with experience in high-impact products, leading teams and delivering end-to-end solutions.",
     "bio": {
-      "paragraph": "I am Juathan Coelho Duarte, a full-stack developer with over three years of experience, graduated in Computer Science from the Federal University of Pelotas. I work from the front-end to the back-end, participating from defining the architecture to supporting solutions, always focusing on scalability, code quality, accessibility, and high performance. I have experience leading engineering teams and projects, structuring systems to support millions of interactions, building secure and scalable APIs, and delivering products that balance technical excellence with a seamless user experience."
+      "paragraph": "Full-stack developer working since 2020, graduated in Computer Science from the Federal University of Pelotas. I work from the front-end to the back-end, participating from defining the architecture to supporting solutions, always focusing on scalability, code quality, accessibility, and high performance. I have experience leading engineering teams and projects, structuring systems to support millions of interactions, building secure and scalable APIs, and delivering products that balance technical excellence with a seamless user experience."
     },
     "journey": {
       "title": "My Journey",
@@ -102,6 +103,19 @@
       "users": "Satisfied Users",
       "clients": "Happy Clients",
       "satisfaction": "Client Satisfaction"
+    },
+    "current": "Current",
+    "timelineTitle": "Career",
+    "highlightsTitle": "Highlights",
+    "highlights": {
+      "chats": "chats per month in production",
+      "lead": "technical leadership of teams and architecture decisions",
+      "e2e": "from architecture to support of the solutions",
+      "students": "students on a team I managed"
+    },
+    "highlightValues": {
+      "lead": "Tech Lead",
+      "e2e": "End-to-end"
     }
   },
   "technologies": {
@@ -143,7 +157,13 @@
       "logvcinteligencia": "Intelligent platform focused on freight price optimization and market analysis, enabling strategic visualization of operational gaps and logistical efficiency opportunities based on mesoregion distribution.",
       "cemig": "Jurimetrics ecosystem for an electric utility: crawlers (Escavador/BigData), judicial data enrichment, case management, individuals and legal entities, documents, relationship graphs and queues, with Pumpwood/Next.js front end and predictive monitoring.",
       "previc": "Pension plan line with regulatory databases (SQL Server), insolvency risk models and actuarial/accounting indicators; plus PREVIC Sistemas (Pumpwood/Next.js) with batch ingestion, LLM extraction, plan registry and the Previc Assistant chatbot for supervision."
-    }
+    },
+    "featured": "Featured",
+    "more": "More projects",
+    "role": "Role",
+    "stack": "Stack",
+    "context": "Context",
+    "noImage": "No public image (project under NDA)"
   },
   "volunteer": {
     "title": "Volunteer",
@@ -209,5 +229,25 @@
     "pt": "Português",
     "en": "English",
     "es": "Español"
+  },
+  "palette": {
+    "trigger": "Open command menu",
+    "placeholder": "Type a command or search…",
+    "empty": "Nothing found.",
+    "groups": {
+      "navigate": "Navigate",
+      "actions": "Actions",
+      "links": "Links"
+    },
+    "goTo": "Go to {{section}}",
+    "toggleTheme": "Toggle light/dark theme",
+    "language": "Language: {{language}}",
+    "copyEmail": "Copy email",
+    "copied": "Email copied!",
+    "openGithub": "Open GitHub",
+    "openLinkedin": "Open LinkedIn",
+    "openCv": "Open résumé",
+    "footer": "↑↓ navigate · ↵ select · esc close",
+    "title": "Command menu"
   }
 }

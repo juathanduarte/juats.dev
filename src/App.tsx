@@ -3,6 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { lazy, Suspense, useState } from "react";
 import Footer from "./components/layout/Footer";
 import Header from "./components/layout/Header";
+import CommandPalette from "./components/ui/CommandPalette";
 import InitialLoading from "./components/ui/InitialLoading";
 import { useSEO } from "./hooks/useSEO";
 import Hero from "./sections/Hero";
@@ -12,6 +13,7 @@ const Technologies = lazy(() => import("./sections/Technologies"));
 const Projects = lazy(() => import("./sections/Projects"));
 const Volunteer = lazy(() => import("./sections/Volunteer"));
 const Contact = lazy(() => import("./sections/Contact"));
+const WaveDivider = lazy(() => import("./components/ui/WaveDivider"));
 
 const App = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -26,7 +28,7 @@ const App = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-[#fcfcfc] dark:bg-[#0a0a0a]">
+      <div className="min-h-screen bg-canvas">
         {isLoading && <InitialLoading onComplete={handleLoadingComplete} />}
 
         <Header />
@@ -37,12 +39,14 @@ const App = () => {
               <Experience />
               <Technologies />
               <Projects />
+              <WaveDivider />
               <Volunteer />
               <Contact />
             </Suspense>
           )}
         </main>
         {showBelowFold && <Footer />}
+        <CommandPalette />
       </div>
       <Analytics />
       <SpeedInsights />

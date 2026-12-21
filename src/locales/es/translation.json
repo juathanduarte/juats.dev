@@ -36,13 +36,14 @@
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "cv": "Currículum"
-    }
+    },
+    "paletteHint": "para navegar por el sitio"
   },
   "about": {
     "title": "Acerca de Mí",
     "subtitle": "Desarrollador Full-Stack con título en Ciencias de la Computación de la Universidad Federal de Pelotas, con más de dos años de experiencia creando y mejorando soluciones de alto impacto.",
     "bio": {
-      "paragraph": "Soy Juathan Coelho Duarte, desarrollador full-stack con más de tres años de experiencia, graduado en Informática por la Universidad Federal de Pelotas. Trabajo desde el front-end hasta el back-end, participando desde la definición de la arquitectura hasta el soporte de soluciones, siempre con un enfoque en la escalabilidad, la calidad del código, la accesibilidad y el alto rendimiento. Tengo experiencia liderando iniciativas front-end, estructurando sistemas para soportar millones de interacciones, creando API seguras y escalables, y entregando productos que combinan la excelencia técnica con una experiencia de usuario fluida."
+      "paragraph": "Desarrollador full-stack trabajando desde 2020, graduado en Informática por la Universidad Federal de Pelotas. Trabajo desde el front-end hasta el back-end, participando desde la definición de la arquitectura hasta el soporte de soluciones, siempre con un enfoque en la escalabilidad, la calidad del código, la accesibilidad y el alto rendimiento. Tengo experiencia liderando iniciativas front-end, estructurando sistemas para soportar millones de interacciones, creando API seguras y escalables, y entregando productos que combinan la excelencia técnica con una experiencia de usuario fluida."
     },
     "journey": {
       "title": "Mi Viaje",
@@ -102,6 +103,19 @@
       "users": "Usuarios Satisfechos",
       "clients": "Clientes Satisfechos",
       "satisfaction": "Satisfacción del Cliente"
+    },
+    "current": "Actual",
+    "timelineTitle": "Trayectoria",
+    "highlightsTitle": "Destacados",
+    "highlights": {
+      "chats": "chats por mes en producción",
+      "lead": "liderazgo técnico de equipos y decisiones de arquitectura",
+      "e2e": "de la arquitectura al soporte de las soluciones",
+      "students": "estudiantes en un equipo bajo mi gestión"
+    },
+    "highlightValues": {
+      "lead": "Tech Lead",
+      "e2e": "De punta a punta"
     }
   },
   "technologies": {
@@ -143,7 +157,13 @@
       "logvcinteligencia": "Plataforma inteligente enfocada en la optimización de precios de fletes y análisis de mercado, que permite la visualización estratégica de brechas operativas y oportunidades de eficiencia logística basadas en la distribución por mesorregiones.",
       "cemig": "Ecosistema de jurimetría para compañía eléctrica: crawlers (Escavador/BigData), enriquecimiento de datos judiciales, gestión de procesos, personas físicas/jurídicas, documentos, grafos de relaciones y colas, con front Pumpwood/Next.js y monitoreo predictivo.",
       "previc": "Línea de planes de pensiones con bases regulatorias (SQL Server), modelos de riesgo de insolvencia e indicadores actuariales/contables; y PREVIC Sistemas (Pumpwood/Next.js) con ingestión por lotes, LLM, registro de planes y Asistente Previc para supervisión."
-    }
+    },
+    "featured": "Destacados",
+    "more": "Otros proyectos",
+    "role": "Rol",
+    "stack": "Stack",
+    "context": "Contexto",
+    "noImage": "Sin imagen pública (proyecto bajo NDA)"
   },
   "volunteer": {
     "title": "Voluntariado",
@@ -209,5 +229,25 @@
     "pt": "Português",
     "en": "English",
     "es": "Español"
+  },
+  "palette": {
+    "trigger": "Abrir menú de comandos",
+    "placeholder": "Escribe un comando o busca…",
+    "empty": "No se encontró nada.",
+    "groups": {
+      "navigate": "Navegar",
+      "actions": "Acciones",
+      "links": "Enlaces"
+    },
+    "goTo": "Ir a {{section}}",
+    "toggleTheme": "Cambiar tema claro/oscuro",
+    "language": "Idioma: {{language}}",
+    "copyEmail": "Copiar email",
+    "copied": "¡Email copiado!",
+    "openGithub": "Abrir GitHub",
+    "openLinkedin": "Abrir LinkedIn",
+    "openCv": "Abrir currículum",
+    "footer": "↑↓ navegar · ↵ seleccionar · esc cerrar",
+    "title": "Menú de comandos"
   }
 }

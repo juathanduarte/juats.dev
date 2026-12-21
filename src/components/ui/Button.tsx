@@ -32,11 +32,11 @@ const Button = forwardRef<HTMLButtonElement, IButtonProps>(
 
     const variantClasses = {
       primary:
-        "bg-neutral-950 text-white hover:bg-neutral-800 border border-neutral-950 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-150 dark:border-white",
+        "bg-neutral-950 text-white hover:bg-neutral-800 border border-neutral-950 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 dark:border-white",
       secondary:
-        "bg-neutral-850 text-white hover:bg-neutral-900 border border-neutral-850 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-100 dark:border-neutral-200",
+        "bg-neutral-800 text-white hover:bg-neutral-900 border border-neutral-800 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-100 dark:border-neutral-200",
       outline:
-        "border border-neutral-350 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900/60",
+        "border border-neutral-300 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-900/60",
       ghost:
         "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900/80",
       danger:

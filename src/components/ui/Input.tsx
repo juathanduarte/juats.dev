@@ -39,7 +39,7 @@ const Input = forwardRef<HTMLInputElement, IInputProps>(
       "w-full px-0 py-2 border-b border-t-0 border-l-0 border-r-0 rounded-none focus:ring-0 focus:border-neutral-950 dark:focus:border-white focus:outline-none transition-colors bg-transparent text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-600 text-sm";
 
     const variantClasses = {
-      default: "border-neutral-250 dark:border-neutral-800",
+      default: "border-neutral-200 dark:border-neutral-800",
       error: "border-red-500 dark:border-red-400 focus:border-red-500",
     };
 

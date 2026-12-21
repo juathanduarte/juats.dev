@@ -6,13 +6,13 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#fcfcfc] dark:bg-[#0a0a0a] text-neutral-600 dark:text-neutral-400 border-t border-neutral-150 dark:border-neutral-900">
+    <footer className="bg-canvas text-ink-muted border-t border-line">
       <div className="section-container py-16 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
         <div className="flex flex-col gap-2">
-          <h3 className="text-md font-bold text-neutral-950 dark:text-white">
+          <h3 className="text-base font-bold text-neutral-950 dark:text-white">
             Juathan Coelho Duarte
           </h3>
-          <p className="text-xs text-neutral-450 dark:text-neutral-500 max-w-sm leading-relaxed font-sans">
+          <p className="text-xs text-neutral-400 dark:text-neutral-500 max-w-sm leading-relaxed font-sans">
             {t("footer.description")}
           </p>
         </div>
@@ -25,14 +25,14 @@ const Footer = () => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs uppercase tracking-wider font-mono text-neutral-550 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white transition-colors duration-150"
+                className="text-xs uppercase tracking-wider font-mono text-ink-muted hover:text-crimson transition-colors duration-150"
                 aria-label={`${t("common.followMe")} ${link.name}`}
               >
                 {link.name}
               </a>
             ))}
           </div>
-          <p className="text-[10px] text-neutral-400 dark:text-neutral-505 font-mono">
+          <p className="text-[10px] text-neutral-400 dark:text-neutral-500 font-mono">
             © {currentYear} {"//"} {t("footer.copyright")}
           </p>
         </div>
