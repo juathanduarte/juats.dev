@@ -10,7 +10,8 @@
     "format": "biome format --write .",
     "lint": "biome lint .",
     "check": "biome check --write .",
-    "generate-sitemap": "node scripts/generate-sitemap.js"
+    "generate-sitemap": "node scripts/generate-sitemap.js",
+    "og:image": "node scripts/generate-og-image.js"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
