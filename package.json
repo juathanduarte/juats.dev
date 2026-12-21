@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "format": "biome format --write .",
     "lint": "biome lint .",
+    "lint:ci": "biome ci .",
+    "typecheck": "tsc -b",
     "check": "biome check --write .",
     "generate-sitemap": "node scripts/generate-sitemap.js",
     "og:image": "node scripts/generate-og-image.js"
