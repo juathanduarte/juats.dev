@@ -30,7 +30,7 @@ export const SEO_CONFIG = {
   ],
   author: "Juathan Coelho Duarte",
   twitterHandle: "@juathanduarte",
-  defaultImage: "https://juats.dev/src/assets/images/avatar.jpg",
+  defaultImage: "https://juats.dev/og-image.jpg",
   defaultImageAlt: "Juathan C. Duarte - Engenheiro de Software",
   supportedLanguages: ["pt-BR", "en", "es"],
   defaultLanguage: "pt-BR",
