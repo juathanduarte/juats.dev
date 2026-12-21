@@ -174,8 +174,9 @@
       "messagePlaceholder": "Cuéntame sobre tu proyecto...",
       "submit": "Enviar Mensaje",
       "submitting": "Enviando...",
-      "successMessage": "¡Mensaje enviado con éxito! Serás redirigido a WhatsApp.",
-      "errorMessage": "Error al enviar mensaje. Inténtalo de nuevo."
+      "successMessage": "¡Mensaje enviado con éxito! Te responderé por correo pronto.",
+      "errorMessage": "No fue posible enviar tu mensaje ahora. Inténtalo de nuevo o envíalo por WhatsApp.",
+      "whatsappFallback": "Enviar por WhatsApp"
     },
     "info": {
       "title": "Conectemos",

@@ -174,8 +174,9 @@
       "messagePlaceholder": "Tell me about your project...",
       "submit": "Send Message",
       "submitting": "Sending...",
-      "successMessage": "Message sent successfully! You will be redirected to WhatsApp.",
-      "errorMessage": "Error sending message. Please try again."
+      "successMessage": "Message sent successfully! I'll reply to your email soon.",
+      "errorMessage": "Your message couldn't be sent right now. Try again or send it on WhatsApp.",
+      "whatsappFallback": "Send on WhatsApp"
     },
     "info": {
       "title": "Let's Connect",
