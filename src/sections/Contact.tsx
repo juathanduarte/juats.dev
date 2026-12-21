@@ -43,20 +43,34 @@ const Contact = () => {
     }));
   };
 
+  const WHATSAPP_NUMBER = "5553999515492";
+
+  const buildFormWhatsappUrl = (data: IFormData) => {
+    const whatsappMessage = encodeURIComponent(
+      `Olá Juats! Meu nome é ${data.name} e quero falar sobre: ${data.subject}\n\nMensagem: ${data.message}\n\nEmail: ${data.email}`
+    );
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+  };
+
+  const [failedData, setFailedData] = useState<IFormData | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus("idle");
+    setFailedData(null);
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, website: honeypot }),
+      });
 
-      const whatsappMessage = encodeURIComponent(
-        `Olá Juats! Meu nome é ${formData.name} e quero falar sobre: ${formData.subject}\n\nMensagem: ${formData.message}\n\nEmail: ${formData.email}`
-      );
-
-      const whatsappUrl = `https://wa.me/5553999515492?text=${whatsappMessage}`;
-      window.open(whatsappUrl, "_blank");
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
 
       setSubmitStatus("success");
       setFormData({
@@ -67,14 +81,20 @@ const Contact = () => {
       });
     } catch (error) {
       setSubmitStatus("error");
+      setFailedData(formData);
       console.error("Erro ao enviar mensagem:", error);
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const handleWhatsAppFallback = () => {
+    if (!failedData) return;
+    window.open(buildFormWhatsappUrl(failedData), "_blank");
+  };
+
   const handleWhatsAppClick = () => {
-    const whatsappUrl = `https://wa.me/5553999515492?text=${encodeURIComponent(t("contact.whatsapp.defaultMessage"))}`;
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t("contact.whatsapp.defaultMessage"))}`;
     window.open(whatsappUrl, "_blank");
   };
 
@@ -97,6 +117,16 @@ const Contact = () => {
               onSubmit={handleSubmit}
               className="flex flex-col gap-6 bg-transparent w-full"
             >
+              <input
+                type="text"
+                name="website"
+                value={honeypot}
+                onChange={(event) => setHoneypot(event.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <Input
                 id={nameId}
                 name="name"
@@ -154,6 +184,19 @@ const Contact = () => {
                   <p className="text-neutral-900 dark:text-neutral-100 text-xs font-semibold font-mono">
                     {t("contact.form.errorMessage")}
                   </p>
+                  {failedData && (
+                    <Button
+                      type="button"
+                      onClick={handleWhatsAppFallback}
+                      variant="outline"
+                      size="md"
+                      fullWidth
+                      className="mt-4 font-mono text-xs uppercase tracking-wider"
+                    >
+                      <FaWhatsapp className="w-4 h-4 mr-2 shrink-0" />
+                      {t("contact.form.whatsappFallback")}
+                    </Button>
+                  )}
                 </div>
               )}
 
