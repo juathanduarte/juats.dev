@@ -2,20 +2,23 @@ import { useEffect, useState } from "react";
 
 type TEmojiItem = { emojiUrl: string; label: string; key: string };
 const ICONS: TEmojiItem[] = [
-  { 
-    emojiUrl: "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@14.0.0/img/apple/64/1f9c9.png", 
+  {
+    emojiUrl:
+      "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@14.0.0/img/apple/64/1f9c9.png",
     label: "mate",
-    key: "mate"
+    key: "mate",
   },
-  { 
-    emojiUrl: "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@14.0.0/img/apple/64/2615.png", 
+  {
+    emojiUrl:
+      "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@14.0.0/img/apple/64/2615.png",
     label: "hot beverage",
-    key: "coffee"
+    key: "coffee",
   },
-  { 
-    emojiUrl: "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@14.0.0/img/apple/64/1f4bb.png", 
+  {
+    emojiUrl:
+      "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@14.0.0/img/apple/64/1f4bb.png",
     label: "laptop",
-    key: "laptop"
+    key: "laptop",
   },
 ];
 

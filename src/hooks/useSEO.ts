@@ -81,16 +81,7 @@ export const useSEO = ({
       document.head.appendChild(canonical);
     }
     canonical.setAttribute("href", finalUrl);
-  }, [
-    title,
-    description,
-    keywords,
-    image,
-    url,
-    type,
-    i18n.language,
-    t,
-  ]);
+  }, [title, description, keywords, image, url, type, i18n.language, t]);
 };
 
 export default useSEO;

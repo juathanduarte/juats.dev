@@ -40,8 +40,7 @@ const Input = forwardRef<HTMLInputElement, IInputProps>(
 
     const variantClasses = {
       default: "border-neutral-250 dark:border-neutral-800",
-      error:
-        "border-red-500 dark:border-red-400 focus:border-red-500",
+      error: "border-red-500 dark:border-red-400 focus:border-red-500",
     };
 
     const inputClasses = `${baseClasses} ${variantClasses[variant]} ${className}`;

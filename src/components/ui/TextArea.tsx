@@ -42,8 +42,7 @@ const TextArea = forwardRef<HTMLTextAreaElement, ITextAreaProps>(
 
     const variantClasses = {
       default: "border-neutral-250 dark:border-neutral-800",
-      error:
-        "border-red-500 dark:border-red-400 focus:border-red-500",
+      error: "border-red-500 dark:border-red-400 focus:border-red-500",
     };
 
     const resizeClasses = {
