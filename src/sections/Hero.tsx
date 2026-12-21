@@ -1,35 +1,57 @@
 import { ArrowUpRight, FileText, Github, Linkedin } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import DecryptedText from "../components/reactbits/DecryptedText";
+import DotGrid from "../components/reactbits/DotGrid";
+import Magnet from "../components/reactbits/Magnet";
+import { useTheme } from "../context/ThemeContext";
 
 const avatarWebp = "/avatar.webp";
 const avatarJpg = "/avatar.jpg";
 
-const avatarProps = {
-  alt: "Juathan Coelho Duarte",
-  width: 350,
-  height: 470,
-  fetchPriority: "high" as const,
-  decoding: "async" as const,
-  className:
-    "w-full h-full object-cover filter grayscale contrast-[1.05] hover:grayscale-0 transition-all duration-500 ease-out scale-100 hover:scale-[1.02]",
-};
+const CV_URL =
+  "https://drive.google.com/file/d/1Gu7oQmcLx0UFqUKQ8OpyqPiv_-QJBU04/view?usp=sharing";
 
-const HeroAvatar = ({ className }: { className?: string }) => (
+const HeroAvatar = () => (
   <picture>
     <source srcSet={avatarWebp} type="image/webp" />
     <img
-      {...avatarProps}
       src={avatarJpg}
       alt="Juathan Coelho Duarte"
-      className={`${avatarProps.className} ${className ?? ""}`}
+      width={350}
+      height={470}
+      fetchPriority="high"
+      decoding="async"
+      className="w-full h-full object-cover grayscale contrast-[1.05] transition-all duration-500 ease-out group-hover:grayscale-0 group-hover:scale-[1.02]"
     />
   </picture>
 );
 
+const CornerTicks = () => (
+  <>
+    {[
+      "top-0 left-0 border-t border-l",
+      "top-0 right-0 border-t border-r",
+      "bottom-0 left-0 border-b border-l",
+      "bottom-0 right-0 border-b border-r",
+    ].map((position) => (
+      <span
+        key={position}
+        aria-hidden="true"
+        className={`absolute w-3 h-3 border-crimson ${position}`}
+      />
+    ))}
+  </>
+);
+
 const Hero = () => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+  const isMac =
+    typeof navigator !== "undefined" &&
+    /Mac|iPhone|iPad/.test(navigator.userAgent);
 
-  const links = [
+  const secondaryLinks = [
     {
       name: t("hero.cta.github"),
       url: "https://github.com/juathanduarte",
@@ -40,74 +62,122 @@ const Hero = () => {
       url: "https://www.linkedin.com/in/juathanduarte",
       icon: Linkedin,
     },
-    {
-      name: t("hero.cta.cv"),
-      url: "https://drive.google.com/file/d/1Gu7oQmcLx0UFqUKQ8OpyqPiv_-QJBU04/view?usp=sharing",
-      icon: FileText,
-    },
   ];
 
   return (
     <section
       id="home"
-      className="min-h-[80vh] flex flex-col justify-center relative overflow-hidden bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-900 transition-colors duration-300 pt-24 pb-16"
+      className="min-h-[88vh] flex flex-col justify-center relative overflow-hidden bg-canvas border-b border-line pt-28 pb-16"
     >
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none [mask-image:radial-gradient(ellipse_80%_70%_at_60%_45%,#000_35%,transparent_100%)]"
+      >
+        <DotGrid
+          dotSize={3}
+          gap={22}
+          baseColor={isDark ? "#2a2a2a" : "#d9d9d9"}
+          activeColor={isDark ? "#f43f5e" : "#aa353d"}
+          proximity={130}
+          shockRadius={220}
+          shockStrength={3}
+          glow={0.3}
+          swell={0.5}
+          clickShock={true}
+          dpr={1.5}
+        />
+      </div>
 
       <div className="section-container relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-          <div className="md:col-span-8 flex flex-col gap-8">
-            <div className="block md:hidden">
-              <div className="relative w-full h-[380px] sm:h-[480px] overflow-hidden rounded-none border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 shadow-md">
-                <HeroAvatar />
-              </div>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 items-center">
+          <div className="md:col-span-7 flex flex-col gap-8 animate-slide-up">
+            <p className="inline-flex w-fit items-center gap-2 px-3 py-1 bg-surface border border-line text-xs font-mono uppercase tracking-wider text-ink-muted">
+              <span className="w-1.5 h-1.5 rounded-full bg-crimson" />
+              {t("hero.tagline")}
+            </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-none">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
-                {t("hero.tagline")}
-              </span>
-            </div>
-
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-sans font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.05]">
-              {t("hero.name")}
+            <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-semibold tracking-[-0.03em] text-ink leading-[1.02]">
+              <DecryptedText
+                key={t("hero.name")}
+                text={t("hero.name")}
+                animateOn="view"
+                sequential={true}
+                revealDirection="start"
+                speed={35}
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/{}_"
+                encryptedClassName="text-crimson"
+              />
             </h1>
 
-            <div className="border-l-2 border-zinc-900 dark:border-zinc-100 pl-4 py-1">
-              <p className="text-base sm:text-lg md:text-xl font-mono text-zinc-600 dark:text-zinc-300 tracking-tight leading-relaxed">
-                &gt; {t("hero.impact")}
-              </p>
-            </div>
+            <p className="max-w-xl text-base sm:text-lg font-mono text-ink-muted tracking-tight leading-relaxed">
+              <span className="text-crimson font-medium">&gt;</span>{" "}
+              {t("hero.impact")}
+              <span
+                aria-hidden="true"
+                className="inline-block w-2 h-[1.1em] ml-1 align-text-bottom bg-crimson animate-cursor-blink"
+              />
+            </p>
 
-            <div className="pt-4">
-              <div className="flex flex-col md:inline-flex md:flex-row p-1 bg-zinc-100 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-850/60 rounded-none relative w-full md:w-auto">
-                {links.map((link) => {
-                  const Icon = link.icon;
-                  return (
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <Magnet
+                padding={40}
+                magnetStrength={4}
+                wrapperClassName="block sm:inline-block"
+                innerClassName="w-full"
+              >
+                <a
+                  href={CV_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-crimson hover:bg-crimson-hover text-white text-xs font-mono uppercase tracking-wider transition-colors duration-150"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  {t("hero.cta.cv")}
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </Magnet>
+              {secondaryLinks.map((link) => {
+                const Icon = link.icon;
+                return (
+                  <Magnet
+                    key={link.name}
+                    padding={40}
+                    magnetStrength={4}
+                    wrapperClassName="block sm:inline-block"
+                    innerClassName="w-full"
+                  >
                     <a
-                      key={link.name}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative w-full md:w-auto px-4 py-3 md:py-2 text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors focus:outline-none flex items-center justify-center md:justify-start gap-2 group border-b border-zinc-200/50 dark:border-zinc-800/30 md:border-b-0 last:border-b-0 hover:bg-white dark:hover:bg-zinc-800/80"
-                      aria-label={`Visit ${link.name}`}
+                      className="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 border border-line bg-surface text-ink text-xs font-mono uppercase tracking-wider transition-colors duration-150 hover:border-crimson hover:text-crimson"
                     >
-                      <span className="relative z-10 flex items-center gap-1.5">
-                        <Icon className="w-3.5 h-3.5" />
-                        {link.name}
-                        <ArrowUpRight className="w-3 h-3 opacity-50 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </span>
+                      <Icon className="w-3.5 h-3.5" />
+                      {link.name}
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </a>
-                  );
-                })}
-              </div>
+                  </Magnet>
+                );
+              })}
             </div>
+
+            <p className="hidden md:flex items-center gap-2 text-xs font-mono text-ink-muted">
+              <kbd className="px-1.5 py-0.5 border border-line bg-surface text-ink">
+                {isMac ? "⌘" : "Ctrl"}
+              </kbd>
+              <kbd className="px-1.5 py-0.5 border border-line bg-surface text-ink">
+                K
+              </kbd>
+              <span>{t("hero.paletteHint")}</span>
+            </p>
           </div>
 
-          <div className="hidden md:flex md:col-span-4 justify-end items-center">
-            <div className="relative w-full max-w-[320px] h-[400px] lg:max-w-[350px] lg:h-[470px] overflow-hidden rounded-none border-2 border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 shadow-2xl transition-all duration-500 ease-out hover:border-zinc-400 dark:hover:border-zinc-700 group">
-              <HeroAvatar />
+          <div className="md:col-span-5 order-first md:order-none">
+            <div className="group relative w-full max-w-[380px] aspect-[4/5] mx-auto md:ml-auto p-2 border border-line bg-surface">
+              <CornerTicks />
+              <div className="relative w-full h-full overflow-hidden bg-sunken">
+                <HeroAvatar />
+              </div>
             </div>
           </div>
         </div>

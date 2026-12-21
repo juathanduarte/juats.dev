@@ -101,16 +101,21 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="section-padding bg-[#fcfcfc] dark:bg-[#0a0a0a] border-t border-neutral-150 dark:border-neutral-900"
+      className="section-padding bg-surface border-t-2 border-crimson"
     >
       <div className="section-container flex flex-col gap-16">
         <div className="w-full">
-          <SectionTitle title={t("contact.title")} />
+          <SectionTitle
+            index="05"
+            label={t("header.navigation.contact")}
+            title={t("contact.title")}
+            subtitle={t("contact.subtitle")}
+          />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 w-full items-start">
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <h3 className="text-md font-bold text-neutral-950 dark:text-white font-mono uppercase tracking-wider border-b border-neutral-150 dark:border-neutral-900 pb-2">
+            <h3 className="text-base font-bold text-neutral-950 dark:text-white font-mono uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-900 pb-2">
               {t("contact.form.title")}
             </h3>
             <form
@@ -172,7 +177,7 @@ const Contact = () => {
               />
 
               {submitStatus === "success" && (
-                <div className="p-4 bg-neutral-100 dark:bg-neutral-900 border border-neutral-350 dark:border-neutral-800">
+                <div className="p-4 bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800">
                   <p className="text-neutral-900 dark:text-neutral-100 text-xs font-semibold font-mono">
                     {t("contact.form.successMessage")}
                   </p>
@@ -180,7 +185,7 @@ const Contact = () => {
               )}
 
               {submitStatus === "error" && (
-                <div className="p-4 bg-neutral-100 dark:bg-neutral-900 border border-neutral-350 dark:border-neutral-800">
+                <div className="p-4 bg-neutral-100 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800">
                   <p className="text-neutral-900 dark:text-neutral-100 text-xs font-semibold font-mono">
                     {t("contact.form.errorMessage")}
                   </p>
@@ -217,7 +222,7 @@ const Contact = () => {
 
           <div className="lg:col-span-5 flex flex-col gap-10">
             <div className="flex flex-col gap-4">
-              <h3 className="text-md font-bold text-neutral-950 dark:text-white font-mono uppercase tracking-wider border-b border-neutral-150 dark:border-neutral-900 pb-2">
+              <h3 className="text-base font-bold text-neutral-950 dark:text-white font-mono uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-900 pb-2">
                 {t("contact.info.title")}
               </h3>
               <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed font-sans">
@@ -225,9 +230,9 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="flex flex-col gap-6 border-t border-neutral-200 dark:border-neutral-850 pt-6">
+            <div className="flex flex-col gap-6 border-t border-neutral-200 dark:border-neutral-800 pt-6">
               <div className="flex items-center gap-4">
-                <div className="w-5 h-5 flex items-center justify-center shrink-0 text-neutral-550 dark:text-neutral-450">
+                <div className="w-5 h-5 flex items-center justify-center shrink-0 text-neutral-600 dark:text-neutral-400">
                   <FaEnvelope className="w-4 h-4" />
                 </div>
                 <div>
@@ -239,7 +244,7 @@ const Contact = () => {
                       SOCIAL_LINKS.find((link) => link.icon === "email")?.url ||
                       "mailto:juathanduarte13@gmail.com"
                     }
-                    className="text-sm text-neutral-850 dark:text-neutral-200 hover:text-neutral-950 dark:hover:text-white transition-colors font-mono"
+                    className="text-sm font-mono link-accent"
                   >
                     juathanduarte13@gmail.com
                   </a>
@@ -247,35 +252,35 @@ const Contact = () => {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-5 h-5 flex items-center justify-center shrink-0 text-neutral-550 dark:text-neutral-450">
+                <div className="w-5 h-5 flex items-center justify-center shrink-0 text-neutral-600 dark:text-neutral-400">
                   <FaMapMarkerAlt className="w-4 h-4" />
                 </div>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 font-mono">
                     {t("contact.info.location")}
                   </p>
-                  <p className="text-sm text-neutral-850 dark:text-neutral-200 font-mono">
+                  <p className="text-sm text-neutral-800 dark:text-neutral-200 font-mono">
                     {t("contact.info.locationValue")}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-5 h-5 flex items-center justify-center shrink-0 text-neutral-550 dark:text-neutral-450">
+                <div className="w-5 h-5 flex items-center justify-center shrink-0 text-neutral-600 dark:text-neutral-400">
                   <FaWhatsapp className="w-4 h-4" />
                 </div>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 font-mono">
                     {t("contact.info.whatsapp")}
                   </p>
-                  <p className="text-sm text-neutral-850 dark:text-neutral-200 font-mono">
+                  <p className="text-sm text-neutral-800 dark:text-neutral-200 font-mono">
                     (53) 99951-5492
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-col gap-4 border-t border-neutral-200 dark:border-neutral-850 pt-6">
+            <div className="flex flex-col gap-4 border-t border-neutral-200 dark:border-neutral-800 pt-6">
               <h4 className="text-[10px] font-semibold uppercase tracking-wider text-neutral-950 dark:text-white font-mono">
                 {t("contact.whatsapp.title")}
               </h4>
@@ -294,7 +299,7 @@ const Contact = () => {
               </Button>
             </div>
 
-            <div className="flex flex-col gap-4 border-t border-neutral-200 dark:border-neutral-850 pt-6">
+            <div className="flex flex-col gap-4 border-t border-neutral-200 dark:border-neutral-800 pt-6">
               <h4 className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 font-mono">
                 {t("common.followMe")}
               </h4>
@@ -305,7 +310,7 @@ const Contact = () => {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs uppercase tracking-wider font-mono text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white transition-colors border border-neutral-200 dark:border-neutral-850 px-4 py-2 hover:bg-neutral-50 dark:hover:bg-neutral-900"
+                    className="text-xs uppercase tracking-wider font-mono text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white transition-colors border border-neutral-200 dark:border-neutral-800 px-4 py-2 hover:bg-neutral-50 dark:hover:bg-neutral-900"
                     aria-label={`${t("common.followMe")} ${link.name}`}
                   >
                     {link.name}

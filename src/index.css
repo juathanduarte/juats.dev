@@ -59,16 +59,42 @@
 }
 
 @layer base {
+  :root {
+    --color-bg: 252 252 252;
+    --color-surface: 255 255 255;
+    --color-sunken: 244 244 245;
+    --color-ink: 23 23 23;
+    --color-ink-muted: 82 82 82;
+    --color-line: 229 229 229;
+    --color-accent: 170 53 61;
+    --color-accent-hover: 138 41 47;
+  }
+
+  .dark {
+    --color-bg: 10 10 10;
+    --color-surface: 18 18 18;
+    --color-sunken: 15 15 15;
+    --color-ink: 245 245 245;
+    --color-ink-muted: 163 163 163;
+    --color-line: 38 38 38;
+    --color-accent: 244 63 94;
+    --color-accent-hover: 225 29 72;
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
   body {
     font-family:
-      "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-      sans-serif;
+      "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, sans-serif;
     line-height: 1.6;
     @apply bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--color-accent) / 0.22);
   }
 
   h1,
@@ -77,7 +103,7 @@
   h4,
   h5,
   h6 {
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: "Manrope", system-ui, sans-serif;
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: -0.02em;
@@ -105,15 +131,30 @@
   }
 
   .btn-secondary {
-    @apply border border-neutral-350 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 px-6 py-3 rounded-none font-medium hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors duration-200 focus:outline-none;
+    @apply border border-neutral-300 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 px-6 py-3 rounded-none font-medium hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors duration-200 focus:outline-none;
   }
 
   .btn-accent {
-    @apply bg-neutral-950 dark:bg-neutral-50 text-white dark:text-neutral-950 px-6 py-3 rounded-none font-medium hover:bg-neutral-800 dark:hover:bg-neutral-250 transition-colors duration-200 focus:outline-none;
+    @apply bg-neutral-950 dark:bg-neutral-50 text-white dark:text-neutral-950 px-6 py-3 rounded-none font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors duration-200 focus:outline-none;
   }
 
   .section-padding {
-    @apply py-12 md:py-16;
+    @apply py-20 lg:py-28;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    @apply font-bold text-ink;
+  }
+
+  .bg-sunken {
+    background-color: rgb(var(--color-sunken));
+  }
+
+  .link-accent {
+    @apply text-ink underline decoration-crimson/40 underline-offset-4 transition-colors duration-150 hover:text-crimson hover:decoration-crimson;
   }
 
   .container-padding {
@@ -185,8 +226,8 @@ html.dark {
 }
 
 *:focus-visible {
-  outline: 1.5px solid currentColor;
-  outline-offset: 2.5px;
+  outline: 2px solid rgb(var(--color-accent));
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -201,25 +242,4 @@ html.dark {
   .animate-slide-up {
     animation: fadeIn 0s forwards !important;
   }
-}
-
-.projects-swiper {
-  padding: 20px 0;
-}
-
-.projects-swiper .swiper-wrapper {
-  display: flex;
-  align-items: stretch;
-}
-
-.projects-swiper .swiper-slide {
-  display: flex;
-  height: auto;
-  align-self: stretch;
-}
-
-.projects-swiper .swiper-slide > * {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
 }

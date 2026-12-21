@@ -35,7 +35,7 @@ const LanguageSelector = () => {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-450 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors rounded-none hover:bg-zinc-100 dark:hover:bg-zinc-900 focus:outline-none border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800"
+        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors rounded-none hover:bg-zinc-100 dark:hover:bg-zinc-900 focus:outline-none border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800"
         aria-label="Select language"
         aria-expanded={isOpen}
         aria-haspopup="true"
@@ -54,7 +54,7 @@ const LanguageSelector = () => {
         />
       </button>
       <div
-        className={`absolute right-0 mt-2 w-40 bg-white dark:bg-zinc-950 rounded-none border border-zinc-200 dark:border-zinc-850 py-1.5 z-50 transition-all duration-200 origin-top shadow-xl ${
+        className={`absolute right-0 mt-2 w-40 bg-white dark:bg-zinc-950 rounded-none border border-zinc-200 dark:border-zinc-800 py-1.5 z-50 transition-all duration-200 origin-top shadow-xl ${
           isOpen
             ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
             : "opacity-0 scale-95 -translate-y-2 pointer-events-none"

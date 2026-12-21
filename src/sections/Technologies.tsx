@@ -1,4 +1,4 @@
-import { Cpu } from "lucide-react";
+import SectionTitle from "@components/ui/SectionTitle";
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { FaWindows } from "react-icons/fa";
@@ -40,6 +40,8 @@ import {
   SiTypescript,
   SiVitest,
 } from "react-icons/si";
+import LogoLoop, { type LogoItem } from "../components/reactbits/LogoLoop";
+import { useTheme } from "../context/ThemeContext";
 
 const SiPlaywright = ({ className }: { className?: string }) => (
   <svg
@@ -96,7 +98,7 @@ const Technologies = () => {
         {
           name: "Zustand",
           icon: SiRedux,
-          color: "group-hover:text-orange-650",
+          color: "group-hover:text-orange-600",
         },
         {
           name: "Styled Components",
@@ -226,7 +228,7 @@ const Technologies = () => {
         {
           name: "Zustand",
           icon: SiRedux,
-          color: "group-hover:text-orange-650",
+          color: "group-hover:text-orange-600",
         },
         {
           name: "Styled Components",
@@ -270,46 +272,86 @@ const Technologies = () => {
     },
   ];
 
+  const { theme } = useTheme();
+  const seen = new Set<string>();
+  const logos: LogoItem[] = technologyCategories
+    .flatMap((category) => category.technologies)
+    .filter((tech) => {
+      if (seen.has(tech.name)) return false;
+      seen.add(tech.name);
+      return true;
+    })
+    .map((tech) => {
+      const IconComponent = tech.icon;
+      return {
+        node: <IconComponent className="w-[1em] h-[1em]" />,
+        title: tech.name,
+        ariaLabel: tech.name,
+      };
+    });
+
   return (
     <section
       id="technologies"
-      className="section-padding bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-900 transition-colors duration-300 relative overflow-hidden"
+      className="section-padding bg-sunken border-b border-line relative overflow-hidden"
     >
       <div className="section-container relative z-10">
         <div className="flex flex-col gap-12">
-          <div className="flex items-center gap-2">
-            <Cpu className="w-5 h-5 text-zinc-500" />
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 font-sans">
-              {t("technologies.title")}
-            </h2>
+          <SectionTitle
+            index="02"
+            label={t("header.navigation.technologies")}
+            title={t("technologies.title")}
+            subtitle={t("technologies.subtitle")}
+          />
+
+          <div className="text-ink-muted border-y border-line py-8 -mx-6 sm:mx-0">
+            <LogoLoop
+              logos={logos}
+              speed={45}
+              direction="left"
+              logoHeight={30}
+              gap={52}
+              pauseOnHover={true}
+              scaleOnHover={true}
+              fadeOut={true}
+              fadeOutColor={theme === "dark" ? "#0f0f0f" : "#f4f4f5"}
+              labels="hover"
+              ariaLabel={t("technologies.title")}
+            />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 border-t border-zinc-200 dark:border-zinc-900 pt-8 md:pt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
             {technologyCategories.map((category) => (
               <div
                 key={`${sectionId}-${category.title}`}
                 className="flex flex-col gap-4"
               >
-                <h3 className="text-xs uppercase tracking-wider font-mono text-neutral-450 dark:text-neutral-500">
+                <h3 className="flex items-center gap-3 text-[0.8125rem] uppercase tracking-[0.05em] font-mono font-medium text-ink-muted">
                   {category.title}
+                  <span aria-hidden="true" className="flex-1 h-px bg-line" />
+                  <span className="text-crimson">
+                    {String(category.technologies.length).padStart(2, "0")}
+                  </span>
                 </h3>
 
-                <div className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {category.technologies.map((tech) => {
                     const IconComponent = tech.icon;
                     return (
-                      <div
+                      <li
                         key={`${sectionId}-${category.title}-${tech.name}`}
-                        className="group flex items-center gap-2 px-3 py-1.5 border border-zinc-200 dark:border-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-200 bg-white dark:bg-zinc-950/20 backdrop-blur-sm"
+                        className="group flex items-center gap-2 px-3 py-1.5 border border-line bg-surface text-ink-muted hover:border-crimson hover:text-ink transition-colors duration-150"
                       >
-                        <IconComponent className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-550 transition-colors duration-200" />
+                        <IconComponent
+                          className={`w-3.5 h-3.5 text-ink-muted transition-colors duration-150 ${tech.color}`}
+                        />
                         <span className="text-xs font-mono tracking-tight">
                           {tech.name}
                         </span>
-                      </div>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               </div>
             ))}
           </div>

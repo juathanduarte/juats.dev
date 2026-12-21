@@ -1,5 +1,6 @@
+import SectionTitle from "@components/ui/SectionTitle";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Terminal } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -26,24 +27,21 @@ const Volunteer = () => {
   return (
     <section
       id="volunteer"
-      className="section-padding bg-zinc-50 dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-900 transition-colors duration-300 relative overflow-hidden"
+      className="section-padding bg-canvas relative overflow-hidden"
     >
       <div className="section-container relative z-10">
-        <div className="flex flex-col gap-12">
-          <div className="flex items-center gap-2">
-            <Terminal className="w-5 h-5 text-zinc-500" />
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 font-sans">
-              {t("volunteer.title")}
-            </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
+            <SectionTitle
+              index="04"
+              label={t("header.navigation.volunteer")}
+              title={t("volunteer.title")}
+              subtitle={t("volunteer.subtitle")}
+            />
           </div>
 
-          <div className="relative border border-zinc-200 dark:border-zinc-900 bg-white dark:bg-zinc-950/20 backdrop-blur-sm">
-            <div className="hidden md:grid grid-cols-[220px_1fr] gap-8 px-6 py-4 border-b border-zinc-200 dark:border-zinc-900 bg-zinc-100/50 dark:bg-zinc-900/30 text-xs font-mono uppercase tracking-wider text-zinc-500 select-none">
-              <div>{t("common.organizationOrRole")}</div>
-              <div>{t("common.detailsAndImpact")}</div>
-            </div>
-
-            <div className="divide-y divide-zinc-200 dark:divide-zinc-900">
+          <div className="lg:col-span-8 relative border-y border-line">
+            <div className="divide-y divide-line">
               {items.map((item, idx) => {
                 const title = t(`volunteer.${item.key}.title`);
                 const company = t(`volunteer.${item.key}.company`);
@@ -53,14 +51,14 @@ const Volunteer = () => {
                   // biome-ignore lint/a11y/noStaticElementInteractions: hover only drives a decorative highlight; keyboard users get focus-within styling
                   <div
                     key={item.key}
-                    className="relative grid grid-cols-1 md:grid-cols-[220px_1fr] gap-2 md:gap-8 px-6 py-6 transition-colors duration-200 focus-within:bg-zinc-100/50 dark:focus-within:bg-zinc-900/40 outline-none"
+                    className="relative grid grid-cols-1 gap-3 px-2 sm:px-6 py-8 transition-colors duration-200 focus-within:bg-sunken outline-none"
                     onMouseEnter={() => setHoveredIdx(idx)}
                     onMouseLeave={() => setHoveredIdx(null)}
                   >
                     {hoveredIdx === idx && (
                       <motion.div
                         layoutId="active-volunteer-bg"
-                        className="absolute inset-0 bg-zinc-100/40 dark:bg-zinc-900/50 border-y border-zinc-200/50 dark:border-zinc-800/40 z-0 pointer-events-none"
+                        className="absolute inset-0 bg-sunken border-l-2 border-crimson z-0 pointer-events-none"
                         transition={{
                           type: "spring",
                           stiffness: 380,
@@ -70,15 +68,15 @@ const Volunteer = () => {
                     )}
 
                     <div className="relative z-10 self-center flex flex-col gap-0.5">
-                      <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                      <h3 className="text-xl font-semibold text-ink tracking-[-0.01em]">
                         {title}
-                      </h4>
-                      <div className="text-xs font-mono text-zinc-550 dark:text-zinc-400">
+                      </h3>
+                      <div className="text-xs font-mono text-ink-muted">
                         <a
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:underline hover:text-zinc-900 dark:hover:text-zinc-50 inline-flex items-center gap-1 group/link"
+                          className="hover:underline decoration-crimson underline-offset-4 hover:text-crimson inline-flex items-center gap-1 group/link transition-colors duration-150"
                           aria-label={`Visit ${company} website`}
                         >
                           {company}
@@ -87,7 +85,7 @@ const Volunteer = () => {
                       </div>
                     </div>
 
-                    <div className="relative z-10 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed self-center">
+                    <div className="relative z-10 text-sm text-ink-muted leading-relaxed max-w-2xl">
                       {description}
                     </div>
                   </div>

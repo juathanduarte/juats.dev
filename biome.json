@@ -46,5 +46,13 @@
   },
   "assist": {
     "enabled": true
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/components/reactbits/**"],
+      "linter": {
+        "enabled": false
+      }
+    }
+  ]
 }

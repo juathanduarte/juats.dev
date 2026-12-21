@@ -36,13 +36,14 @@
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "cv": "Currículo"
-    }
+    },
+    "paletteHint": "para navegar pelo site"
   },
   "about": {
     "title": "Sobre Mim",
     "subtitle": "Cientista da Computação formado pela Universidade Federal de Pelotas, com experiência em produtos de alto impacto, liderando equipes e entregando soluções de ponta a ponta.",
     "bio": {
-      "paragraph": "Sou Juathan Coelho Duarte, desenvolvedor full-stack com mais de três anos de experiência, formado em Ciência da Computação pela Universidade Federal de Pelotas. Atuo do front-end ao back-end, participando da definição da arquitetura até o suporte da solução, sempre com foco em escalabilidade, qualidade de código, acessibilidade e alto desempenho. Tenho experiência liderando equipes e projetos de engenharia, estruturando sistemas para suportar milhões de interações, criando APIs seguras e escaláveis ​​e entregando produtos que equilibram excelência técnica com uma experiência de usuário fluida."
+      "paragraph": "Desenvolvedor full-stack atuando desde 2020, formado em Ciência da Computação pela Universidade Federal de Pelotas. Atuo do front-end ao back-end, participando da definição da arquitetura até o suporte da solução, sempre com foco em escalabilidade, qualidade de código, acessibilidade e alto desempenho. Tenho experiência liderando equipes e projetos de engenharia, estruturando sistemas para suportar milhões de interações, criando APIs seguras e escaláveis ​​e entregando produtos que equilibram excelência técnica com uma experiência de usuário fluida."
     },
     "journey": {
       "title": "Minha Jornada",
@@ -102,6 +103,19 @@
       "users": "Usuários Satisfeitos",
       "clients": "Clientes Satisfeitos",
       "satisfaction": "Satisfação do Cliente"
+    },
+    "current": "Atual",
+    "timelineTitle": "Trajetória",
+    "highlightsTitle": "Destaques",
+    "highlights": {
+      "chats": "chats por mês em produção",
+      "lead": "liderança técnica de times e decisões de arquitetura",
+      "e2e": "da arquitetura à sustentação das soluções",
+      "students": "estudantes em equipe sob minha gestão"
+    },
+    "highlightValues": {
+      "lead": "Tech Lead",
+      "e2e": "Ponta a ponta"
     }
   },
   "technologies": {
@@ -143,7 +157,13 @@
       "logvcinteligencia": "Plataforma inteligente voltada para a otimização de preços de fretes e análise de mercado, permitindo a visualização estratégica de lacunas operacionais e oportunidades de eficiência logística com base na distribuição por mesorregiões.",
       "cemig": "Ecossistema de jurimetria para companhia elétrica: crawlers (Escavador/BigData), enriquecimento de dados judiciais, gestão de processos, PF/PJ, documentos, grafos de relações e filas, com front Pumpwood/Next.js e monitoramento preditivo.",
       "previc": "Linha de planos de previdência com bases regulatórias (SQL Server), modelos de risco de insolvência e indicadores atuariais/contábeis; e PREVIC Sistemas (Pumpwood/Next.js) com ingestão em lote, LLM, cadastro de planos e Assistente Previc para supervisão."
-    }
+    },
+    "featured": "Em destaque",
+    "more": "Outros projetos",
+    "role": "Atuação",
+    "stack": "Stack",
+    "context": "Contexto",
+    "noImage": "Sem imagem pública (projeto sob NDA)"
   },
   "volunteer": {
     "title": "Voluntariado",
@@ -209,5 +229,25 @@
     "pt": "Português",
     "en": "English",
     "es": "Español"
+  },
+  "palette": {
+    "trigger": "Abrir menu de comandos",
+    "placeholder": "Digite um comando ou busque…",
+    "empty": "Nada encontrado.",
+    "groups": {
+      "navigate": "Navegar",
+      "actions": "Ações",
+      "links": "Links"
+    },
+    "goTo": "Ir para {{section}}",
+    "toggleTheme": "Alternar tema claro/escuro",
+    "language": "Idioma: {{language}}",
+    "copyEmail": "Copiar email",
+    "copied": "Email copiado!",
+    "openGithub": "Abrir GitHub",
+    "openLinkedin": "Abrir LinkedIn",
+    "openCv": "Abrir currículo",
+    "footer": "↑↓ navegar · ↵ selecionar · esc fechar",
+    "title": "Menu de comandos"
   }
 }
